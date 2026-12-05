@@ -1,7 +1,7 @@
 
-/* ==============================
-   1. Variables CSS
-================================ */
+/* =================================
+   1. VARIABLES CSS
+================================= */
 
 :root {
     --couleur-principale: #2563eb;
@@ -14,9 +14,9 @@
 }
 
 
-/* ==============================
-   2. Reset et style général
-================================ */
+/* =================================
+   2. RESET ET STYLE GENERAL
+================================= */
 
 * {
     margin: 0;
@@ -36,11 +36,12 @@ a {
 }
 
 
-/* ==============================
-   3. Formulaires Login et Register
-================================ */
+/* =================================
+   3. FORMULAIRES LOGIN ET REGISTER
+================================= */
 
 body:has(form) main {
+    width: calc(100% - 30px);
     max-width: 450px;
     margin: 50px auto;
     padding: 30px;
@@ -88,7 +89,9 @@ input[aria-invalid="true"] {
     border: 2px solid var(--couleur-erreur);
 }
 
-.erreur {
+/* Compatible avec les formulaires actuels */
+.erreur,
+.form__error {
     color: var(--couleur-erreur);
     font-size: 13px;
 }
@@ -118,35 +121,37 @@ body:has(form) a {
 }
 
 
-/* ==============================
-   4. Header
-================================ */
+/* =================================
+   4. HEADER - BEM
+================================= */
 
 .header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 15px;
     padding: 20px;
     background-color: var(--couleur-principale);
     color: white;
 }
 
-.header h1 {
+.header__title {
     font-size: 24px;
 }
 
-.btn-deconnexion {
+.header__logout {
     padding: 9px 15px;
     background-color: white;
     color: var(--couleur-principale);
     border-radius: 6px;
     font-weight: bold;
+    white-space: nowrap;
 }
 
 
-/* ==============================
-   5. Navigation
-================================ */
+/* =================================
+   5. NAVIGATION - BEM
+================================= */
 
 .navigation {
     display: flex;
@@ -156,53 +161,62 @@ body:has(form) a {
     background-color: var(--couleur-carte);
 }
 
-.navigation a {
+.navigation__link {
+    display: block;
     padding: 10px;
     color: var(--couleur-texte);
     border-radius: 6px;
 }
 
-.navigation a:hover {
+.navigation__link:hover {
     background-color: var(--couleur-principale);
     color: white;
 }
 
 
-/* ==============================
-   6. Dashboard principal
-================================ */
+/* =================================
+   6. DASHBOARD PRINCIPAL
+================================= */
 
 .dashboard {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
     padding: 20px;
+    min-width: 0;
+}
+
+.dashboard__stats,
+.dashboard__charts,
+.dashboard__table {
+    min-width: 0;
 }
 
 
-/* ==============================
-   7. Cartes statistiques
-================================ */
+/* =================================
+   7. STATISTICS CARDS - BEM
+================================= */
 
-.statistiques {
+.dashboard__stats {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 15px;
 }
 
-.carte {
+.stats-card {
+    min-width: 0;
     padding: 20px;
     background-color: var(--couleur-carte);
     border-radius: 10px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
-.carte h2 {
+.stats-card__title {
     font-size: 16px;
     color: #64748b;
 }
 
-.carte p {
+.stats-card__value {
     margin-top: 10px;
     font-size: 28px;
     font-weight: bold;
@@ -210,94 +224,99 @@ body:has(form) a {
 }
 
 
-/* ==============================
-   8. Graphiques
-================================ */
+/* =================================
+   8. CHARTS - BEM
+================================= */
 
-.graphiques {
+.dashboard__charts {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
 }
 
-.carte-graphique {
+.chart-card {
+    min-width: 0;
     padding: 20px;
     background-color: var(--couleur-carte);
     border-radius: 10px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
-.carte-graphique h2 {
+.chart-card__title {
     margin-bottom: 15px;
     font-size: 18px;
 }
 
-.graphique {
+.chart-card__container {
     position: relative;
+    width: 100%;
     height: 18rem;
+    min-width: 0;
 }
 
 
-/* ==============================
-   9. Tableau
-================================ */
+/* =================================
+   9. TABLE - BEM
+================================= */
 
-.tableau {
+.dashboard__table {
     overflow-x: auto;
     padding: 15px;
     background-color: var(--couleur-carte);
     border-radius: 10px;
 }
 
-table {
+.registrations-table {
     width: 100%;
     border-collapse: collapse;
     text-align: left;
 }
 
-caption {
+.registrations-table caption {
     padding: 15px;
     font-size: 20px;
     font-weight: bold;
 }
 
-th,
-td {
+.registrations-table th,
+.registrations-table td {
     padding: 12px;
     border-bottom: 1px solid var(--couleur-bordure);
 }
 
-th {
+.registrations-table th {
     background-color: var(--couleur-fond);
 }
 
 
-/* ==============================
-   10. Responsive - Tablettes
-================================ */
+/* =================================
+   10. RESPONSIVE - TABLETTES
+   768px et plus
+================================= */
 
 @media (min-width: 768px) {
 
-    .statistiques {
-        grid-template-columns: repeat(2, 1fr);
+    .dashboard__stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .graphiques {
-        grid-template-columns: repeat(2, 1fr);
+    .dashboard__charts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
 }
 
 
-/* ==============================
-   11. Responsive - Ordinateurs
-================================ */
+/* =================================
+   11. RESPONSIVE - ORDINATEURS
+   1024px et plus
+================================= */
 
 @media (min-width: 1024px) {
 
-    body:not(:has(form)) {
+    body.dashboard-page {
         display: grid;
-        grid-template-columns: 230px 1fr;
+        grid-template-columns: 230px minmax(0, 1fr);
         grid-template-areas:
             "header header"
             "navigation dashboard";
@@ -316,10 +335,11 @@ th {
 
     .dashboard {
         grid-area: dashboard;
+        min-width: 0;
     }
 
-    .statistiques {
-        grid-template-columns: repeat(4, 1fr);
+    .dashboard__stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
 }

@@ -14,80 +14,107 @@
     <script src="js/dashboard.js" defer></script>
 </head>
 
-<body>
+<body class="dashboard-page">
 
     <!-- Header -->
     <header class="header">
-        <h1>Dashboard</h1>
 
-        <a href="login.html" class="btn-deconnexion">
+        <h1 class="header__title">Dashboard</h1>
+
+        <a href="login.html" class="header__logout">
             Déconnexion
         </a>
+
     </header>
 
     <!-- Navigation -->
     <nav class="navigation">
-        <a href="dashboard.html">Accueil</a>
-        <a href="#statistiques">Statistiques</a>
-        <a href="#graphiques">Graphiques</a>
-        <a href="#inscriptions">Inscriptions</a>
+
+        <a href="dashboard.html" class="navigation__link">
+            Accueil
+        </a>
+
+        <a href="#statistiques" class="navigation__link">
+            Statistiques
+        </a>
+
+        <a href="#graphiques" class="navigation__link">
+            Graphiques
+        </a>
+
+        <a href="#inscriptions" class="navigation__link">
+            Inscriptions
+        </a>
+
     </nav>
 
-    <!-- Main content -->
+    <!-- Main -->
     <main class="dashboard">
 
-        <!-- Statistics cards -->
-        <section id="statistiques" class="statistiques">
+        <!-- Statistics -->
+        <section id="statistiques" class="dashboard__stats">
 
-            <article class="carte">
-                <h2>Étudiants</h2>
-                <p>124</p>
+            <article class="stats-card">
+                <h2 class="stats-card__title">Étudiants</h2>
+                <p class="stats-card__value">124</p>
             </article>
 
-            <article class="carte">
-                <h2>Présence</h2>
-                <p>92 %</p>
+            <article class="stats-card">
+                <h2 class="stats-card__title">Présence</h2>
+                <p class="stats-card__value">92 %</p>
             </article>
 
-            <article class="carte">
-                <h2>Moyenne</h2>
-                <p>13,4</p>
+            <article class="stats-card">
+                <h2 class="stats-card__title">Moyenne</h2>
+                <p class="stats-card__value">13,4</p>
             </article>
 
-            <article class="carte">
-                <h2>TP rendus</h2>
-                <p>87 %</p>
+            <article class="stats-card">
+                <h2 class="stats-card__title">TP rendus</h2>
+                <p class="stats-card__value">87 %</p>
             </article>
 
         </section>
 
         <!-- Charts -->
-        <section id="graphiques" class="graphiques">
+        <section id="graphiques" class="dashboard__charts">
 
-            <article class="carte-graphique">
-                <h2>Inscriptions par mois</h2>
+            <!-- Line Chart -->
+            <article class="chart-card">
 
-                <div class="graphique">
+                <h2 class="chart-card__title">
+                    Inscriptions par mois
+                </h2>
+
+                <div class="chart-card__container">
                     <canvas id="graph-inscriptions"></canvas>
                 </div>
+
             </article>
 
-            <article class="carte-graphique">
-                <h2>Répartition par filière</h2>
+            <!-- Doughnut Chart -->
+            <article class="chart-card">
 
-                <div class="graphique">
+                <h2 class="chart-card__title">
+                    Répartition par filière
+                </h2>
+
+                <div class="chart-card__container">
                     <canvas id="graph-filieres"></canvas>
                 </div>
+
             </article>
 
         </section>
 
-        <!-- Recent registrations table -->
-        <section id="inscriptions" class="tableau">
+        <!-- Recent registrations -->
+        <section id="inscriptions" class="dashboard__table">
 
-            <table>
+            <table class="registrations-table">
 
-                <caption>Les 5 dernières inscriptions</caption>
+                <caption>
+                    Les 5 dernières inscriptions
+                </caption>
 
                 <thead>
                     <tr>
@@ -99,6 +126,7 @@
                 </thead>
 
                 <tbody>
+
                     <tr>
                         <td>Ahmed Ali</td>
                         <td>ahmed@gmail.com</td>
@@ -133,6 +161,7 @@
                         <td>Gestion</td>
                         <td>05/12/2026</td>
                     </tr>
+
                 </tbody>
 
             </table>
@@ -143,3 +172,4 @@
 
 </body>
 </html>
+
