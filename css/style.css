@@ -1,0 +1,325 @@
+
+/* ==============================
+   1. Variables CSS
+================================ */
+
+:root {
+    --couleur-principale: #2563eb;
+    --couleur-secondaire: #1e40af;
+    --couleur-fond: #f1f5f9;
+    --couleur-carte: #ffffff;
+    --couleur-texte: #1e293b;
+    --couleur-erreur: #dc2626;
+    --couleur-bordure: #e2e8f0;
+}
+
+
+/* ==============================
+   2. Reset et style général
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--couleur-fond);
+    color: var(--couleur-texte);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* ==============================
+   3. Formulaires Login et Register
+================================ */
+
+body:has(form) main {
+    max-width: 450px;
+    margin: 50px auto;
+    padding: 30px;
+    background-color: var(--couleur-carte);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+body:has(form) h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: var(--couleur-principale);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+form div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+input:focus {
+    outline: 2px solid var(--couleur-principale);
+    border-color: var(--couleur-principale);
+}
+
+input[aria-invalid="true"] {
+    border: 2px solid var(--couleur-erreur);
+}
+
+.erreur {
+    color: var(--couleur-erreur);
+    font-size: 13px;
+}
+
+button {
+    padding: 12px;
+    background-color: var(--couleur-principale);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--couleur-secondaire);
+}
+
+body:has(form) p {
+    margin-top: 20px;
+    text-align: center;
+}
+
+body:has(form) a {
+    color: var(--couleur-principale);
+    font-weight: bold;
+}
+
+
+/* ==============================
+   4. Header
+================================ */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: var(--couleur-principale);
+    color: white;
+}
+
+.header h1 {
+    font-size: 24px;
+}
+
+.btn-deconnexion {
+    padding: 9px 15px;
+    background-color: white;
+    color: var(--couleur-principale);
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+
+/* ==============================
+   5. Navigation
+================================ */
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+    background-color: var(--couleur-carte);
+}
+
+.navigation a {
+    padding: 10px;
+    color: var(--couleur-texte);
+    border-radius: 6px;
+}
+
+.navigation a:hover {
+    background-color: var(--couleur-principale);
+    color: white;
+}
+
+
+/* ==============================
+   6. Dashboard principal
+================================ */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px;
+}
+
+
+/* ==============================
+   7. Cartes statistiques
+================================ */
+
+.statistiques {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.carte {
+    padding: 20px;
+    background-color: var(--couleur-carte);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.carte h2 {
+    font-size: 16px;
+    color: #64748b;
+}
+
+.carte p {
+    margin-top: 10px;
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--couleur-principale);
+}
+
+
+/* ==============================
+   8. Graphiques
+================================ */
+
+.graphiques {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.carte-graphique {
+    padding: 20px;
+    background-color: var(--couleur-carte);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.carte-graphique h2 {
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.graphique {
+    position: relative;
+    height: 18rem;
+}
+
+
+/* ==============================
+   9. Tableau
+================================ */
+
+.tableau {
+    overflow-x: auto;
+    padding: 15px;
+    background-color: var(--couleur-carte);
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+caption {
+    padding: 15px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+th,
+td {
+    padding: 12px;
+    border-bottom: 1px solid var(--couleur-bordure);
+}
+
+th {
+    background-color: var(--couleur-fond);
+}
+
+
+/* ==============================
+   10. Responsive - Tablettes
+================================ */
+
+@media (min-width: 768px) {
+
+    .statistiques {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .graphiques {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* ==============================
+   11. Responsive - Ordinateurs
+================================ */
+
+@media (min-width: 1024px) {
+
+    body:not(:has(form)) {
+        display: grid;
+        grid-template-columns: 230px 1fr;
+        grid-template-areas:
+            "header header"
+            "navigation dashboard";
+        min-height: 100vh;
+    }
+
+    .header {
+        grid-area: header;
+    }
+
+    .navigation {
+        grid-area: navigation;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .dashboard {
+        grid-area: dashboard;
+    }
+
+    .statistiques {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+}

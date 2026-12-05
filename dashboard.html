@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - Gestion des étudiants</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <h1>Dashboard</h1>
+
+        <a href="login.html" class="btn-deconnexion">
+            Déconnexion
+        </a>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navigation">
+        <a href="dashboard.html">Accueil</a>
+        <a href="#statistiques">Statistiques</a>
+        <a href="#graphiques">Graphiques</a>
+        <a href="#inscriptions">Inscriptions</a>
+    </nav>
+
+    <!-- Main content -->
+    <main class="dashboard">
+
+        <!-- Statistics cards -->
+        <section id="statistiques" class="statistiques">
+
+            <article class="carte">
+                <h2>Étudiants</h2>
+                <p>124</p>
+            </article>
+
+            <article class="carte">
+                <h2>Présence</h2>
+                <p>92 %</p>
+            </article>
+
+            <article class="carte">
+                <h2>Moyenne</h2>
+                <p>13,4</p>
+            </article>
+
+            <article class="carte">
+                <h2>TP rendus</h2>
+                <p>87 %</p>
+            </article>
+
+        </section>
+
+        <!-- Charts -->
+        <section id="graphiques" class="graphiques">
+
+            <article class="carte-graphique">
+                <h2>Inscriptions par mois</h2>
+
+                <div class="graphique">
+                    <canvas id="graph-inscriptions"></canvas>
+                </div>
+            </article>
+
+            <article class="carte-graphique">
+                <h2>Répartition par filière</h2>
+
+                <div class="graphique">
+                    <canvas id="graph-filieres"></canvas>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- Recent registrations table -->
+        <section id="inscriptions" class="tableau">
+
+            <table>
+
+                <caption>Les 5 dernières inscriptions</caption>
+
+                <thead>
+                    <tr>
+                        <th scope="col">Nom</th>
+                        <th scope="col">E-mail</th>
+                        <th scope="col">Filière</th>
+                        <th scope="col">Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Ahmed Ali</td>
+                        <td>ahmed@gmail.com</td>
+                        <td>Informatique</td>
+                        <td>01/12/2026</td>
+                    </tr>
+
+                    <tr>
+                        <td>Salma Amrani</td>
+                        <td>salma@gmail.com</td>
+                        <td>Gestion</td>
+                        <td>02/12/2026</td>
+                    </tr>
+
+                    <tr>
+                        <td>Youssef Karim</td>
+                        <td>youssef@gmail.com</td>
+                        <td>Mécanique</td>
+                        <td>03/12/2026</td>
+                    </tr>
+
+                    <tr>
+                        <td>Imane Said</td>
+                        <td>imane@gmail.com</td>
+                        <td>Informatique</td>
+                        <td>04/12/2026</td>
+                    </tr>
+
+                    <tr>
+                        <td>Omar Hassan</td>
+                        <td>omar@gmail.com</td>
+                        <td>Gestion</td>
+                        <td>05/12/2026</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
