@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/validation.js" defer></script>
+</head>
+<body>
+
+    <main>
+        <h1>Inscription</h1>
+
+        <form id="inscription" novalidate>
+
+            <div>
+                <label for="nom">Nom</label>
+                <input
+                    id="nom"
+                    name="nom"
+                    type="text"
+                    autocomplete="name"
+                    required
+                >
+                <small class="erreur" id="err-nom"></small>
+            </div>
+
+            <div>
+                <label for="email">E-mail</label>
+                <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    required
+                >
+                <small class="erreur" id="err-email"></small>
+            </div>
+
+            <div>
+                <label for="password">Mot de passe</label>
+                <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
+                <small class="erreur" id="err-password"></small>
+            </div>
+
+            <div>
+                <label for="confirmation">Confirmer le mot de passe</label>
+                <input
+                    id="confirmation"
+                    name="confirmation"
+                    type="password"
+                    required
+                >
+                <small class="erreur" id="err-confirmation"></small>
+            </div>
+
+            <button type="submit">S'inscrire</button>
+
+        </form>
+
+        <p>
+            Vous avez déjà un compte ?
+            <a href="login.html">Se connecter</a>
+        </p>
+    </main>
+
+</body>
+</html>
