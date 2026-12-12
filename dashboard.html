@@ -1,174 +1,117 @@
 
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Dashboard - Gestion des étudiants</title>
+    <title>Dashboard</title>
 
     <link rel="stylesheet" href="css/style.css">
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
     <script src="js/dashboard.js" defer></script>
 </head>
+<body>
 
-<body class="dashboard-page">
+    <div class="page-dashboard">
 
-    <!-- Header -->
-    <header class="header">
+        <header class="entete">
+            <h1 class="entete__titre">Dashboard</h1>
+            <a class="entete__bouton" href="login.html">Déconnexion</a>
+        </header>
 
-        <h1 class="header__title">Dashboard</h1>
+        <nav class="menu">
+            <a class="menu__lien" href="dashboard.html">Accueil</a>
+            <a class="menu__lien" href="#inscriptions">Inscriptions</a>
+        </nav>
 
-        <a href="login.html" class="header__logout">
-            Déconnexion
-        </a>
+        <main class="contenu">
 
-    </header>
+            <section class="cartes">
+                <article class="carte">
+                    <h2 class="carte__titre">Étudiants</h2>
+                    <p class="carte__valeur">124</p>
+                </article>
 
-    <!-- Navigation -->
-    <nav class="navigation">
+                <article class="carte">
+                    <h2 class="carte__titre">Présence</h2>
+                    <p class="carte__valeur">92 %</p>
+                </article>
 
-        <a href="dashboard.html" class="navigation__link">
-            Accueil
-        </a>
+                <article class="carte">
+                    <h2 class="carte__titre">Moyenne</h2>
+                    <p class="carte__valeur">13,4</p>
+                </article>
 
-        <a href="#statistiques" class="navigation__link">
-            Statistiques
-        </a>
+                <article class="carte">
+                    <h2 class="carte__titre">TP rendus</h2>
+                    <p class="carte__valeur">87 %</p>
+                </article>
+            </section>
 
-        <a href="#graphiques" class="navigation__link">
-            Graphiques
-        </a>
+            <section class="graphiques">
 
-        <a href="#inscriptions" class="navigation__link">
-            Inscriptions
-        </a>
-
-    </nav>
-
-    <!-- Main -->
-    <main class="dashboard">
-
-        <!-- Statistics -->
-        <section id="statistiques" class="dashboard__stats">
-
-            <article class="stats-card">
-                <h2 class="stats-card__title">Étudiants</h2>
-                <p class="stats-card__value">124</p>
-            </article>
-
-            <article class="stats-card">
-                <h2 class="stats-card__title">Présence</h2>
-                <p class="stats-card__value">92 %</p>
-            </article>
-
-            <article class="stats-card">
-                <h2 class="stats-card__title">Moyenne</h2>
-                <p class="stats-card__value">13,4</p>
-            </article>
-
-            <article class="stats-card">
-                <h2 class="stats-card__title">TP rendus</h2>
-                <p class="stats-card__value">87 %</p>
-            </article>
-
-        </section>
-
-        <!-- Charts -->
-        <section id="graphiques" class="dashboard__charts">
-
-            <!-- Line Chart -->
-            <article class="chart-card">
-
-                <h2 class="chart-card__title">
-                    Inscriptions par mois
-                </h2>
-
-                <div class="chart-card__container">
-                    <canvas id="graph-inscriptions"></canvas>
+                <div class="graphique">
+                    <h2>Inscriptions par mois</h2>
+                    <div class="graphique__conteneur">
+                        <canvas id="graph-inscriptions"></canvas>
+                    </div>
                 </div>
 
-            </article>
-
-            <!-- Doughnut Chart -->
-            <article class="chart-card">
-
-                <h2 class="chart-card__title">
-                    Répartition par filière
-                </h2>
-
-                <div class="chart-card__container">
-                    <canvas id="graph-filieres"></canvas>
+                <div class="graphique">
+                    <h2>Répartition par filière</h2>
+                    <div class="graphique__conteneur">
+                        <canvas id="graph-filieres"></canvas>
+                    </div>
                 </div>
 
-            </article>
+            </section>
 
-        </section>
+            <section id="inscriptions">
+                <table class="tableau">
+                    <caption>Les 5 dernières inscriptions</caption>
 
-        <!-- Recent registrations -->
-        <section id="inscriptions" class="dashboard__table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Nom</th>
+                            <th scope="col">Filière</th>
+                            <th scope="col">Date</th>
+                        </tr>
+                    </thead>
 
-            <table class="registrations-table">
+                    <tbody>
+                        <tr>
+                            <td>Amine El Idrissi</td>
+                            <td>Informatique</td>
+                            <td>02/12/2026</td>
+                        </tr>
+                        <tr>
+                            <td>Sara Benali</td>
+                            <td>Gestion</td>
+                            <td>30/11/2026</td>
+                        </tr>
+                        <tr>
+                            <td>Youssef Alaoui</td>
+                            <td>Réseaux</td>
+                            <td>28/11/2026</td>
+                        </tr>
+                        <tr>
+                            <td>Imane Tahiri</td>
+                            <td>Informatique</td>
+                            <td>25/11/2026</td>
+                        </tr>
+                        <tr>
+                            <td>Omar Bouzid</td>
+                            <td>Réseaux</td>
+                            <td>22/11/2026</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
 
-                <caption>
-                    Les 5 dernières inscriptions
-                </caption>
+        </main>
 
-                <thead>
-                    <tr>
-                        <th scope="col">Nom</th>
-                        <th scope="col">E-mail</th>
-                        <th scope="col">Filière</th>
-                        <th scope="col">Date</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                    <tr>
-                        <td>Ahmed Ali</td>
-                        <td>ahmed@gmail.com</td>
-                        <td>Informatique</td>
-                        <td>01/12/2026</td>
-                    </tr>
-
-                    <tr>
-                        <td>Salma Amrani</td>
-                        <td>salma@gmail.com</td>
-                        <td>Gestion</td>
-                        <td>02/12/2026</td>
-                    </tr>
-
-                    <tr>
-                        <td>Youssef Karim</td>
-                        <td>youssef@gmail.com</td>
-                        <td>Mécanique</td>
-                        <td>03/12/2026</td>
-                    </tr>
-
-                    <tr>
-                        <td>Imane Said</td>
-                        <td>imane@gmail.com</td>
-                        <td>Informatique</td>
-                        <td>04/12/2026</td>
-                    </tr>
-
-                    <tr>
-                        <td>Omar Hassan</td>
-                        <td>omar@gmail.com</td>
-                        <td>Gestion</td>
-                        <td>05/12/2026</td>
-                    </tr>
-
-                </tbody>
-
-            </table>
-
-        </section>
-
-    </main>
+    </div>
 
 </body>
 </html>
